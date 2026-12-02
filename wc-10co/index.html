@@ -41,7 +41,7 @@ html.notes-mode,html.notes-mode body{background:#101820!important;min-height:100
 (function(){
   const params = new URLSearchParams(window.location.search);
   if (!params.has("notas")) {
-    Reveal.initialize({hash:true,controls:true,progress:true,center:false,slideNumber:false,transition:"slide",width:1280,height:720,margin:.025,minScale:.55,maxScale:1.15,plugins:[RevealNotes]});
+    Reveal.initialize({hash:true,controls:true,progress:true,center:false,slideNumber:false,transition:"slide",width:1280,height:720,margin:.025,minScale:.25,maxScale:4,plugins:[RevealNotes]});
     return;
   }
 
