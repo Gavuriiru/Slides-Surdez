@@ -27,5 +27,20 @@ html,body,.reveal-viewport,.reveal{background:#101820!important}.reveal{font-fam
 </div></div>
 <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/reveal.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/plugin/notes/notes.js"></script>
-<script>Reveal.initialize({hash:true,controls:true,progress:true,slideNumber:true,center:false,transition:"slide",width:1600,height:900,margin:0.04,minScale:0.2,maxScale:4,plugins:[RevealNotes]});</script>
+<script>
+(function(){
+const p=new URLSearchParams(location.search);
+if(!p.has("notas")){Reveal.initialize({hash:true,controls:true,progress:true,slideNumber:true,center:false,transition:"slide",width:1600,height:900,margin:.04,minScale:.2,maxScale:4,plugins:[RevealNotes]});return;}
+document.documentElement.style.cssText="background:#101820;min-height:100%;height:auto";
+document.body.style.cssText="background:#101820;margin:0;min-height:100%;height:auto";
+document.querySelector(".reveal").style.display="none";
+const slides=[...document.querySelectorAll(".reveal .slides>section")],r=document.createElement("main");
+r.style.cssText="box-sizing:border-box;min-height:100vh;padding:26px 20px 40px;background:#101820;color:#f4f7f8;font-family:Arial,sans-serif";
+r.innerHTML='<header style="max-width:760px;margin:0 auto 24px"><a href="./" style="color:#72e0d2;text-decoration:none">← Voltar aos slides</a><p style="color:#72e0d2;font-size:11px;font-weight:800;letter-spacing:.13em;margin:24px 0 8px">MnFe₂O₄ · RECUPERAÇÃO DE TERRAS-RARAS</p><h1 style="font-size:clamp(28px,7vw,42px);margin:0 0 10px">Notas de apresentação</h1><p style="color:#c6d1d6">Roteiro de estudo, organizado slide por slide.</p></header><article style="max-width:760px;margin:auto;background:#1b2a34;border:1px solid #50616a;border-radius:16px;padding:22px 20px"><div id="count" style="color:#9eb0b8;font-size:10px;letter-spacing:.1em"></div><h2 id="title" style="font-size:23px;color:#fff;margin:16px 0"></h2><div id="content" style="font-size:16px;line-height:1.68;color:#e0e7ea"></div></article><nav style="display:flex;gap:12px;max-width:760px;margin:18px auto"><button id="prev" style="flex:1;min-height:48px;background:#29454a;color:white;border:1px solid #60747d;border-radius:10px">← Anterior</button><button id="next" style="flex:1;min-height:48px;background:#29454a;color:white;border:1px solid #60747d;border-radius:10px">Próximo →</button></nav>';
+document.body.appendChild(r);let i=0;
+const title=r.querySelector("#title"),content=r.querySelector("#content"),count=r.querySelector("#count"),prev=r.querySelector("#prev"),next=r.querySelector("#next");
+function draw(){const s=slides[i],h=s.querySelector("h1,h2,h3"),n=s.querySelector("aside.notes");title.textContent=h?h.textContent.trim():"Slide "+(i+1);content.innerHTML=n?n.innerHTML:"<p>Sem notas.</p>";count.textContent="SLIDE "+String(i+1).padStart(2,"0")+" / "+String(slides.length).padStart(2,"0");prev.disabled=i===0;next.disabled=i===slides.length-1;prev.style.opacity=i===0?".35":"1";next.style.opacity=i===slides.length-1?".35":"1";window.scrollTo(0,0)}
+prev.onclick=()=>{if(i){i--;draw()}};next.onclick=()=>{if(i<slides.length-1){i++;draw()}};document.addEventListener("keydown",e=>{if(e.key==="ArrowRight"&&i<slides.length-1){i++;draw()}if(e.key==="ArrowLeft"&&i){i--;draw()}});draw();
+})();
+</script>
 </body></html>
