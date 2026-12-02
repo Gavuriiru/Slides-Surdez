@@ -1,279 +1,342 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>WC-10%Co dopado com terras-raras | Apresentação</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@6.0.2/dist/reveal.css">
-  <style>
-    :root {
-      --paper: #f4f1e9;
-      --ink: #17232a;
-      --muted: #5d6b70;
-      --teal: #087e80;
-      --teal-dark: #075d62;
-      --orange: #d98235;
-      --line: rgba(23,35,42,.15);
-      --card: rgba(255,255,255,.72);
-    }
-    html, body { background: var(--paper); }
-    .reveal { color: var(--ink); font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 28px; }
-    .reveal .slides { text-align: left; }
-    .reveal .slides section { box-sizing: border-box; height: 100%; padding: 52px 72px 66px; }
-    .reveal h1, .reveal h2, .reveal h3 { color: var(--ink); font-family: inherit; font-weight: 800; letter-spacing: -.045em; text-transform: none; }
-    .reveal h1 { font-size: 2.1em; line-height: 1.04; margin: 0 0 24px; max-width: 1050px; }
-    .reveal h2 { font-size: 1.35em; line-height: 1.08; margin: 0 0 28px; }
-    .reveal h3 { font-size: .72em; letter-spacing: -.02em; margin: 0 0 10px; }
-    .reveal p { font-size: .57em; line-height: 1.42; margin: 0 0 14px; color: var(--muted); }
-    .reveal ul { margin: 0; }
-    .reveal li { font-size: .55em; line-height: 1.36; margin: 0 0 13px; color: var(--muted); }
-    .reveal strong { color: var(--ink); }
-    .eyebrow { display: inline-flex; align-items: center; gap: 10px; color: var(--teal-dark); font-size: .34em; font-weight: 800; text-transform: uppercase; letter-spacing: .14em; margin-bottom: 20px; }
-    .eyebrow:before { content:""; width: 28px; height: 3px; background: var(--orange); display: inline-block; }
-    .subtitle { max-width: 850px; font-size: .7em !important; color: var(--muted); line-height: 1.42 !important; }
-    .meta { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--line); font-size: .38em; color: var(--muted); display: flex; flex-wrap: wrap; gap: 9px 28px; }
-    .foot { position: absolute; bottom: 22px; left: 72px; right: 72px; display: flex; justify-content: space-between; align-items: center; color: #7a8588; font-size: 12px; letter-spacing: .02em; }
-    .foot b { color: var(--teal-dark); font-weight: 800; }
-    .slide-no { color: var(--orange); font-weight: 800; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: stretch; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px 24px; box-shadow: 0 8px 24px rgba(32,45,48,.045); }
-    .card p { margin: 0; }
-    .metric { font-size: 1.45em; font-weight: 850; letter-spacing: -.06em; line-height: 1; color: var(--teal-dark); margin-bottom: 10px; }
-    .metric small { font-size: .38em; letter-spacing: 0; color: var(--muted); font-weight: 700; }
-    .tag { display: inline-block; border-radius: 999px; background: #e1efeb; color: var(--teal-dark); font-size: .34em; font-weight: 800; padding: 7px 12px; margin: 0 7px 8px 0; }
-    .callout { border-left: 5px solid var(--orange); background: #fff8ef; padding: 16px 20px; border-radius: 0 14px 14px 0; margin-top: 18px; }
-    .callout p { color: #5a5148; margin: 0; }
-    .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 26px; }
-    .step { position: relative; min-height: 150px; padding: 18px 16px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); }
-    .step:not(:last-child):after { content: "→"; position: absolute; right: -16px; top: 44%; z-index: 2; color: var(--orange); font-size: .8em; font-weight: 900; }
-    .step .n { color: var(--orange); font-size: .38em; font-weight: 900; letter-spacing: .12em; }
-    .step h3 { margin-top: 8px; }
-    .step p { font-size: .43em; margin: 0; }
-    .formula { color: var(--teal-dark); font-weight: 850; letter-spacing: -.03em; }
-    .phase-row { display: flex; gap: 12px; align-items: stretch; margin: 18px 0; }
-    .phase { flex: 1; background: var(--card); border: 1px solid var(--line); border-radius: 15px; padding: 18px; text-align: center; }
-    .phase .chem { font-size: .88em; font-weight: 900; color: var(--teal-dark); }
-    .phase .desc { font-size: .37em; color: var(--muted); margin-top: 8px; }
-    .phase.new { border-color: rgba(217,130,53,.55); background: #fff7ed; }
-    .phase.new .chem { color: #a75d1d; }
-    .arrow { display: flex; align-items: center; color: var(--orange); font-size: .9em; font-weight: 900; }
-    .chart-box { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 18px 22px; }
-    .chart-box svg { width: 100%; height: 215px; display: block; }
-    .chart-label { font-size: 12px; fill: #5d6b70; font-family: inherit; }
-    .chart-note { font-size: .34em !important; color: #7a8588 !important; margin-top: 8px !important; }
-    .conclusion { background: var(--ink); color: white; border-radius: 22px; padding: 28px 32px; }
-    .conclusion h3, .conclusion strong { color: #fff; }
-    .conclusion p { color: #d7e0df; }
-    .conclusion .big { font-size: .85em; line-height: 1.2; font-weight: 800; color: white; letter-spacing: -.03em; }
-    .sources { font-size: .36em !important; line-height: 1.5 !important; color: #788487 !important; }
-    .reveal .progress { color: var(--teal); height: 4px; }
-    .reveal .controls { color: var(--teal-dark); }
-    .reveal .slide-number { background: transparent; color: #7a8588; font-size: 12px; }
-    @media (max-width: 800px) {
-      .reveal .slides section { padding: 34px 28px 58px; }
-      .foot { left: 28px; right: 28px; }
-      .grid-2, .grid-3 { grid-template-columns: 1fr; }
-      .flow { grid-template-columns: repeat(2, 1fr); }
-      .step:nth-child(2):after { display: none; }
-      .phase-row { flex-wrap: wrap; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DRX no WC–10%Co dopado com terras-raras</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/reveal.css">
+<style>
+:root{--bg:#0b1117;--panel:#121d26;--paper:#f2f0e9;--text:#f4f3ee;--muted:#b2bec2;--teal:#65d1c5;--orange:#f0a35c;--line:#34434c}
+*{box-sizing:border-box}
+html,body{background:var(--bg)}
+.reveal{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text);font-size:28px}
+.reveal .slides{text-align:left}
+.reveal .slides section{height:100%;padding:58px 78px 72px;overflow:hidden;box-sizing:border-box}
+.reveal h1,.reveal h2,.reveal h3{font-family:inherit;color:var(--text);font-weight:800;letter-spacing:-.045em;text-transform:none}
+.reveal h1{font-size:2.25em;line-height:1.02;margin:0 0 22px}
+.reveal h2{font-size:1.52em;line-height:1.06;margin:0 0 24px}
+.reveal h3{font-size:.73em;line-height:1.15;margin:0 0 10px}
+.reveal p{font-size:.54em;line-height:1.42;color:var(--muted);margin:0 0 13px}
+.reveal ul{margin:0 0 0 1.05em}
+.reveal li{font-size:.51em;line-height:1.36;color:var(--muted);margin:0 0 10px}
+.reveal strong{color:var(--text)}
+.eyebrow{display:flex;align-items:center;gap:11px;color:var(--teal);font-size:.34em;letter-spacing:.17em;text-transform:uppercase;font-weight:800;margin-bottom:17px}
+.eyebrow:before{content:"";height:3px;width:29px;background:var(--orange)}
+.subtitle{font-size:.73em!important;line-height:1.4!important;max-width:920px}
+.foot{position:absolute;left:78px;right:78px;bottom:23px;display:flex;justify-content:space-between;color:#85949a;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.foot b{color:var(--teal)}
+.no{color:var(--orange);font-weight:900}
+.tag{display:inline-block;border:1px solid #40545d;color:#b8d5d1;padding:7px 12px;border-radius:99px;font-size:.34em;font-weight:800;letter-spacing:.04em;margin:0 7px 8px 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:20px 22px}
+.card p{margin:0}
+.card .small{font-size:.44em}
+.highlight{color:var(--teal);font-weight:850}
+.orange{color:var(--orange);font-weight:850}
+.callout{border-left:4px solid var(--orange);background:#211d19;padding:15px 19px;border-radius:0 13px 13px 0;margin-top:17px}
+.callout p{margin:0;color:#e5d8c8}
+.big-number{font-size:1.45em;letter-spacing:-.06em;font-weight:900;color:var(--teal);line-height:1;margin-bottom:8px}
+.big-number small{font-size:.34em;color:var(--muted);letter-spacing:0}
+.formula{font-size:1.2em;font-weight:850;color:var(--teal);letter-spacing:-.02em}
+.axis{font-size:12px;fill:#afbec3}
+.graph-card{background:#101a22;border:1px solid var(--line);border-radius:17px;padding:12px 18px}
+.graph-card svg{width:100%;height:240px;display:block}
+.plot-line{fill:none;stroke:var(--teal);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.plot-line-alt{fill:none;stroke:var(--orange);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.plot-grid{stroke:#34434c;stroke-width:1;stroke-dasharray:4 6}
+.plot-axis{stroke:#91a1a7;stroke-width:1.3}
+.peak-label{font-size:12px;fill:#ecf2ee;font-weight:700}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:.37em;color:var(--muted);margin-top:8px}
+.legend span:before{content:"";display:inline-block;width:17px;height:3px;vertical-align:middle;margin-right:7px;background:var(--teal)}
+.legend .orange-key:before{background:var(--orange)}
+.step-list{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:21px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:16px;min-height:140px}
+.step b{display:block;color:var(--orange);font-size:.34em;letter-spacing:.12em;margin-bottom:10px}
+.step h3{font-size:.65em}
+.step p{font-size:.42em;margin:0}
+.phase{padding:16px;border-radius:14px;background:#15242c;border:1px solid var(--line);text-align:center}
+.phase .chem{font-size:.9em;color:var(--teal);font-weight:900}
+.phase .meaning{font-size:.37em;color:var(--muted);margin-top:7px}
+.phase.warning{background:#281f18;border-color:#725032}
+.phase.warning .chem{color:var(--orange)}
+.kicker{font-size:.39em;color:var(--muted);letter-spacing:.06em}
+.big-quote{font-size:.85em!important;line-height:1.27!important;color:var(--text)!important;font-weight:750;letter-spacing:-.025em}
+.ref{font-size:.35em!important;line-height:1.45!important}
+.reveal .controls{color:var(--teal)}
+.reveal .progress{height:4px;color:var(--teal)}
+.reveal .slide-number{font-size:12px;color:#89979c;background:transparent}
+@media(max-width:900px){.reveal .slides section{padding:34px 30px 60px}.foot{left:30px;right:30px}.grid2,.grid3{grid-template-columns:1fr}.step-list{grid-template-columns:repeat(2,1fr)}}
+</style>
 </head>
 <body>
-  <div class="reveal">
-    <div class="slides">
+<div class="reveal"><div class="slides">
 
-      <section data-background-color="#f4f1e9">
-        <div class="eyebrow">Ciência dos materiais · Difração de raios X</div>
-        <h1>Análise de fases do<br><span class="formula">WC–10%Co</span> dopado com terras-raras</h1>
-        <p class="subtitle">Material obtido sob condições de alta pressão e alta temperatura (HPHT)</p>
-        <div style="height:34px"></div>
-        <div class="tag">WC–Co</div><div class="tag">La₂O₃ · CeO₂ · Y₂O₃</div><div class="tag">DRX</div>
-        <div class="meta">
-          <span><strong>Autores:</strong> Marques, Bobrovnitchii e Holanda</span>
-          <span><strong>Revista Matéria</strong>, v. 18, n. 1, 2013</span>
-        </div>
-        <aside class="notes">Apresente o título e explique que o trabalho investiga como a adição de três óxidos de terras-raras interfere nas fases cristalinas de um metal duro WC-Co produzido por alta pressão e alta temperatura.</aside>
-        <div class="foot"><span>ARTIGO · 2013</span><span class="slide-no">01 / 08</span></div>
-      </section>
+<section>
+ <div class="eyebrow">Caracterização de materiais · Técnica central do artigo</div>
+ <h1>O que a <span class="highlight">difração de raios X</span> revelou sobre o WC–10%Co?</h1>
+ <p class="subtitle">Análise das fases cristalinas em amostras dopadas com La₂O₃, CeO₂ e Y₂O₃, processadas sob alta pressão e alta temperatura.</p>
+ <div style="height:24px"></div>
+ <span class="tag">DRX · XRD</span><span class="tag">Difratogramas</span><span class="tag">Identificação de fases</span><span class="tag">HPHT</span>
+ <div style="position:absolute;bottom:105px;left:78px;color:#a4b1b5;font-size:.37em;line-height:1.55">
+  <strong>Marques, Bobrovnitchii e Holanda</strong><br>Revista Matéria · v. 18, n. 1 · 2013
+ </div>
+ <aside class="notes">Abra dizendo que o foco da apresentação é a difração de raios X. O artigo usa DRX para comparar os materiais antes e depois da sinterização, identificar as fases cristalinas e avaliar o que muda quando são adicionados óxidos de terras-raras.</aside>
+ <div class="foot"><span>Leitura orientada pelo DRX</span><span class="no">01 / 10</span></div>
+</section>
 
-      <section>
-        <div class="eyebrow">01 · Contextualização</div>
-        <h2>O que é o metal duro WC–Co?</h2>
-        <div class="grid-2">
-          <div class="card">
-            <div class="metric">90% <small>em massa</small></div>
-            <h3>Carbeto de tungstênio · WC</h3>
-            <p>Fase dura, associada à elevada dureza do compósito.</p>
-          </div>
-          <div class="card">
-            <div class="metric">10% <small>em massa</small></div>
-            <h3>Cobalto · Co</h3>
-            <p>Metal ligante, que contribui para a tenacidade do material.</p>
-          </div>
-        </div>
-        <div class="callout">
-          <p><strong>Aplicações:</strong> ferramentas de corte, operações de usinagem e setores metalúrgico e petrolífero.</p>
-        </div>
-        <p style="margin-top:22px">A combinação entre a dureza do WC e a função ligante do Co torna o material tecnologicamente importante.</p>
-        <aside class="notes">Explique que o WC-Co é um compósito: o carbeto de tungstênio forma a fase dura, enquanto o cobalto atua como ligante. A composição 90% WC e 10% Co é apontada pelos autores como a mais usual.</aside>
-        <div class="foot"><span>CONTEXTUALIZAÇÃO</span><span class="slide-no">02 / 08</span></div>
-      </section>
-
-      <section>
-        <div class="eyebrow">02 · Pergunta de pesquisa</div>
-        <h2>O que os autores quiseram investigar?</h2>
-        <p class="subtitle">Verificar se a adição de óxidos de terras-raras altera as fases cristalinas do WC–10%Co após a sinterização HPHT.</p>
-        <div class="grid-3" style="margin-top:26px">
-          <div class="card">
-            <div class="metric" style="font-size:1.05em">La₂O₃</div>
-            <h3>Óxido de lantânio</h3>
-            <p>Adições de 0,5% a 2% em massa.</p>
-          </div>
-          <div class="card">
-            <div class="metric" style="font-size:1.05em">CeO₂</div>
-            <h3>Óxido de cério</h3>
-            <p>Adições de 0,5% a 2% em massa.</p>
-          </div>
-          <div class="card">
-            <div class="metric" style="font-size:1.05em">Y₂O₃</div>
-            <h3>Óxido de ítrio</h3>
-            <p>Adições de 0,5% a 2% em massa.</p>
-          </div>
-        </div>
-        <div class="callout">
-          <p><strong>Desenho experimental:</strong> 13 amostras — uma referência sem terras-raras e 12 amostras dopadas.</p>
-        </div>
-        <aside class="notes">Foram estudados três óxidos: óxido de lantânio, óxido de cério e óxido de ítrio. Para cada um, foram preparadas amostras com quatro concentrações. Somadas à amostra de referência, são 13 amostras.</aside>
-        <div class="foot"><span>OBJETIVO E COMPOSIÇÕES</span><span class="slide-no">03 / 08</span></div>
-      </section>
-
-      <section>
-        <div class="eyebrow">03 · Procedimento experimental</div>
-        <h2>Como as amostras foram produzidas?</h2>
-        <div class="flow">
-          <div class="step"><div class="n">ETAPA 01</div><h3>Mistura</h3><p>Pós misturados durante <strong>1 hora</strong>.</p></div>
-          <div class="step"><div class="n">ETAPA 02</div><h3>Compactação</h3><p><strong>800 MPa</strong>, em matriz cilíndrica de 7 mm.</p></div>
-          <div class="step"><div class="n">ETAPA 03</div><h3>Sinterização HPHT</h3><p><strong>1400 °C</strong> · <strong>5,5 GPa</strong> · <strong>40 s</strong>.</p></div>
-          <div class="step"><div class="n">ETAPA 04</div><h3>Caracterização</h3><p>Difração de raios X para identificar fases cristalinas.</p></div>
-        </div>
-        <div class="callout" style="margin-top:26px">
-          <p><strong>HPHT</strong> significa alta pressão e alta temperatura. Nesse estudo, a sinterização foi realizada por um intervalo muito curto: 40 segundos.</p>
-        </div>
-        <aside class="notes">Descreva a sequência: mistura dos pós por uma hora, compactação uniaxial a 800 MPa e sinterização a 1400 graus Celsius e 5,5 gigapascais por 40 segundos. Depois, os autores utilizaram difração de raios X para identificar as fases.</aside>
-        <div class="foot"><span>METODOLOGIA</span><span class="slide-no">04 / 08</span></div>
-      </section>
-
-      <section>
-        <div class="eyebrow">04 · Resultados de DRX</div>
-        <h2>Quais fases apareceram?</h2>
-        <div class="phase-row">
-          <div class="phase"><div class="chem">WC + Co</div><div class="desc">Antes da sinterização</div></div>
-          <div class="arrow">→</div>
-          <div class="phase"><div class="chem">WC</div><div class="desc">Fase principal após a sinterização</div></div>
-          <div class="phase new"><div class="chem">Co₃W₃C</div><div class="desc">Fase intermediária observada</div></div>
-          <div class="phase new"><div class="chem">γ</div><div class="desc">Fase adicional, atribuída possivelmente a carbeto tipo ε</div></div>
-        </div>
-        <div class="grid-2" style="margin-top:18px">
-          <div class="card">
-            <h3>Antes</h3>
-            <p>Os difratogramas indicaram principalmente WC e Co. Os picos de cobalto tinham baixa intensidade.</p>
-          </div>
-          <div class="card">
-            <h3>Depois</h3>
-            <p>Foram identificadas as fases WC, Co₃W₃C e γ nas amostras sinterizadas.</p>
-          </div>
-        </div>
-        <p class="chart-note">Esquema conceitual das fases descritas no artigo — não representa os difratogramas experimentais.</p>
-        <aside class="notes">A comparação dos difratogramas antes e depois da sinterização mostrou que, após o processamento, surgiram as fases Co3W3C e gama, além do WC. Os autores chamam atenção para o caráter frágil dessas fases. A identificação da fase gama não foi conclusiva; ela pode indicar uma fase do tipo carbeto épsilon, envolvendo tungstênio e cobalto em uma região deficiente em carbono.</aside>
-        <div class="foot"><span>IDENTIFICAÇÃO DE FASES</span><span class="slide-no">05 / 08</span></div>
-      </section>
-
-      <section>
-        <div class="eyebrow">05 · Efeito das terras-raras</div>
-        <h2>As terras-raras mudaram o resultado?</h2>
-        <div class="grid-2">
-          <div class="card">
-            <div class="tag">O que não mudou</div>
-            <h3>Conjunto principal de fases</h3>
-            <p>Todas as amostras sinterizadas apresentaram essencialmente <strong>WC, Co₃W₃C e γ</strong>, inclusive a amostra sem dopagem.</p>
-          </div>
-          <div class="card">
-            <div class="tag" style="background:#fff0df;color:#a75d1d">O que mudou</div>
-            <h3>Características dos picos</h3>
-            <p>Houve alterações na intensidade, no ângulo de difração (2θ) e desaparecimento de alguns picos.</p>
-          </div>
-        </div>
-        <div class="callout">
-          <p><strong>Interpretação:</strong> as terras-raras influenciaram os padrões de difração, mas não impediram a formação das fases intermediárias identificadas.</p>
-        </div>
-        <p style="margin-top:22px">O estudo não mediu diretamente dureza, resistência mecânica ou tenacidade das amostras.</p>
-        <aside class="notes">Esse é um cuidado importante ao interpretar o artigo. A adição dos óxidos provocou pequenas diferenças nos padrões de difração, mas não mudou as fases principais identificadas. Como o trabalho é uma análise de fases por DRX, ele não comprova diretamente melhora ou piora de propriedades mecânicas.</aside>
-        <div class="foot"><span>DISCUSSÃO DOS RESULTADOS</span><span class="slide-no">06 / 08</span></div>
-      </section>
-
-      <section>
-        <div class="eyebrow">06 · Interpretação dos autores</div>
-        <h2>Por que surgiram fases indesejáveis?</h2>
-        <div class="grid-2">
-          <div>
-            <h3>Possível perda de carbono</h3>
-            <p>Os autores relacionam a formação de Co₃W₃C e γ principalmente à perda de carbono durante a sinterização.</p>
-            <h3 style="margin-top:22px">Possíveis fatores envolvidos</h3>
-            <ul>
-              <li>Reação do carbono com oxigênio adsorvido;</li>
-              <li>Uso de álcool etílico hidratado na preparação;</li>
-              <li>Possível reação com a cápsula de calcita;</li>
-              <li>Tempo muito curto de sinterização.</li>
-            </ul>
-          </div>
-          <div class="card">
-            <div class="metric" style="font-size:1em;color:#a75d1d">Co₃W₃C + γ</div>
-            <h3>Por que são indesejáveis?</h3>
-            <p>São fases descritas como frágeis e potencialmente prejudiciais às propriedades mecânicas do metal duro. Também podem dificultar a redução do tamanho dos grãos de WC.</p>
-            <div class="callout"><p>As explicações são apresentadas pelos autores como possibilidades, não como causas isoladas definitivamente comprovadas.</p></div>
-          </div>
-        </div>
-        <aside class="notes">Os autores discutem que o WC pode perder carbono durante o processamento. Essa deficiência favoreceria a formação de fases intermediárias. Entre as possibilidades levantadas estão a reação com oxigênio adsorvido, a presença de álcool etílico hidratado e o contato com a cápsula de calcita. É importante dizer que são hipóteses discutidas no artigo.</aside>
-        <div class="foot"><span>DISCUSSÃO · POSSÍVEIS MECANISMOS</span><span class="slide-no">07 / 08</span></div>
-      </section>
-
-      <section>
-        <div class="eyebrow">07 · Conclusão</div>
-        <h2>O que o estudo demonstra?</h2>
-        <div class="conclusion">
-          <p class="big">A adição de La₂O₃, CeO₂ e Y₂O₃ não alterou o conjunto principal de fases cristalinas identificado após a sinterização HPHT.</p>
-          <div style="height:18px"></div>
-          <p>As amostras apresentaram WC, Co₃W₃C e γ. As terras-raras provocaram pequenas alterações nos picos de difração, mas não evitaram a formação das fases intermediárias.</p>
-        </div>
-        <div style="height:22px"></div>
-        <p><strong>Mensagem central:</strong> controlar as condições de processamento e evitar a perda de carbono é importante para reduzir a formação de fases frágeis no metal duro.</p>
-        <p class="sources"><strong>Referência:</strong> MARQUES, C. M. F. G.; BOBROVNITCHII, G. S.; HOLANDA, J. N. F. Análise de fases por difração de raios X de WC-10%Co dopado com terras-raras obtido sob alta pressão. <em>Revista Matéria</em>, v. 18, n. 1, p. 0010–0018, 2013.</p>
-        <aside class="notes">Finalize reforçando a conclusão central: os óxidos de terras-raras não alteraram as fases cristalinas principais. As variações nos picos indicam alguma influência sobre a estrutura, mas o problema da formação de fases frágeis permaneceu. O trabalho aponta a possível perda de carbono como fator importante e destaca a necessidade de controlar melhor o processamento.</aside>
-        <div class="foot"><span>CONCLUSÃO</span><span class="slide-no">08 / 08</span></div>
-      </section>
-
-    </div>
+<section>
+ <div class="eyebrow">01 · Pergunta analítica</div>
+ <h2>Qual era a pergunta que o DRX precisava responder?</h2>
+ <p class="subtitle">A técnica foi usada para identificar as fases cristalinas do compósito e comparar as amostras antes e depois da sinterização HPHT.</p>
+ <div class="grid2" style="margin-top:24px">
+  <div class="card">
+   <div class="big-number">13 <small>amostras</small></div>
+   <h3>Conjunto experimental</h3>
+   <p>Uma amostra de referência sem terras-raras e 12 amostras com adições de La₂O₃, CeO₂ ou Y₂O₃, entre 0,5% e 2% em massa.</p>
   </div>
-  <script src="https://cdn.jsdelivr.net/npm/reveal.js@6.0.2/dist/reveal.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/reveal.js@6.0.2/dist/plugin/notes.js"></script>
-  <script>
-    Reveal.initialize({
-      hash: true,
-      controls: true,
-      progress: true,
-      center: false,
-      slideNumber: false,
-      transition: 'slide',
-      backgroundTransition: 'fade',
-      width: 1280,
-      height: 720,
-      margin: 0.02,
-      minScale: 0.55,
-      maxScale: 1.15,
-      plugins: [ RevealNotes ]
-    });
-  </script>
+  <div class="card">
+   <div class="big-number">Antes <span style="color:var(--orange)">→</span> Depois</div>
+   <h3>Comparação por DRX</h3>
+   <p>Verificar quais fases aparecem, desaparecem ou apresentam mudanças nos picos após o tratamento térmico sob pressão.</p>
+  </div>
+ </div>
+ <div class="callout"><p><strong>Importante:</strong> o objetivo principal não foi medir dureza. Foi identificar e comparar <strong>fases cristalinas</strong> por difração de raios X.</p></div>
+ <aside class="notes">Mostre que o DRX não é um detalhe secundário: é a ferramenta usada para responder ao objetivo do artigo. Foram preparadas treze amostras, variando o tipo e a concentração do óxido de terra-rara, e as amostras foram analisadas antes e depois da sinterização.</aside>
+ <div class="foot"><span>Objetivo da caracterização</span><span class="no">02 / 10</span></div>
+</section>
+
+<section>
+ <div class="eyebrow">02 · Fundamento físico</div>
+ <h2>Como a difração de raios X funciona?</h2>
+ <div class="grid2" style="align-items:center">
+  <div>
+   <p>O feixe de raios X interage com os planos atômicos organizados no cristal. Em determinadas condições, as ondas espalhadas interferem construtivamente e formam um pico de difração.</p>
+   <div class="card" style="margin-top:17px">
+    <div class="kicker">Lei de Bragg</div>
+    <div class="formula">nλ = 2d sen θ</div>
+    <p class="small" style="margin-top:10px">Relaciona o comprimento de onda, a distância entre planos cristalinos e o ângulo de difração.</p>
+   </div>
+  </div>
+  <div class="card">
+   <svg viewBox="0 0 480 300" role="img" aria-label="Esquema didático de difração em planos cristalinos">
+    <defs><marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6" fill="#65d1c5"/></marker></defs>
+    <g stroke="#637780" stroke-width="2">
+     <path d="M70 190 L410 190"/><path d="M70 220 L410 220"/><path d="M70 250 L410 250"/>
+    </g>
+    <g fill="#65d1c5"><circle cx="110" cy="190" r="5"/><circle cx="160" cy="190" r="5"/><circle cx="210" cy="190" r="5"/><circle cx="260" cy="190" r="5"/><circle cx="310" cy="190" r="5"/><circle cx="360" cy="190" r="5"/>
+    <circle cx="110" cy="220" r="5"/><circle cx="160" cy="220" r="5"/><circle cx="210" cy="220" r="5"/><circle cx="260" cy="220" r="5"/><circle cx="310" cy="220" r="5"/><circle cx="360" cy="220" r="5"/>
+    <circle cx="110" cy="250" r="5"/><circle cx="160" cy="250" r="5"/><circle cx="210" cy="250" r="5"/><circle cx="260" cy="250" r="5"/><circle cx="310" cy="250" r="5"/><circle cx="360" cy="250" r="5"/></g>
+    <path d="M65 45 L190 180" stroke="#f0a35c" stroke-width="4" fill="none" marker-end="url(#arr)"/>
+    <path d="M190 180 L385 65" stroke="#65d1c5" stroke-width="4" fill="none" marker-end="url(#arr)"/>
+    <path d="M190 180 L190 250" stroke="#84969d" stroke-dasharray="5 5"/>
+    <path d="M155 142 Q180 135 203 148" stroke="#f0a35c" stroke-width="2" fill="none"/>
+    <text x="35" y="34" fill="#f0a35c" font-size="15">Feixe incidente</text>
+    <text x="290" y="48" fill="#65d1c5" font-size="15">Feixe difratado</text>
+    <text x="215" y="286" fill="#b2bec2" font-size="14">Planos cristalinos</text>
+    <text x="210" y="130" fill="#f0a35c" font-size="14">θ</text>
+    <text x="27" y="280" fill="#82949c" font-size="11">ESQUEMA DIDÁTICO</text>
+   </svg>
+  </div>
+ </div>
+ <p class="ref">Fundamento teórico geral da técnica. O artigo não desenvolve a dedução da lei de Bragg; utiliza os parâmetros de difração para identificar fases.</p>
+ <aside class="notes">Explique de modo simples: os cristais possuem planos atômicos organizados. Quando os raios X incidem, a interferência entre as ondas espalhadas gera máximos de intensidade em ângulos específicos. A lei de Bragg relaciona esse ângulo com a distância entre os planos cristalinos. Cada estrutura cristalina produz um conjunto característico de picos.</aside>
+ <div class="foot"><span>Princípio da difração</span><span class="no">03 / 10</span></div>
+</section>
+
+<section>
+ <div class="eyebrow">03 · Interpretação do resultado</div>
+ <h2>Como ler um difratograma?</h2>
+ <div class="grid2">
+  <div class="graph-card">
+   <svg viewBox="0 0 650 285" role="img" aria-label="Difratograma esquemático com picos">
+    <path class="plot-grid" d="M70 50 H620 M70 105 H620 M70 160 H620 M70 215 H620"/>
+    <path class="plot-axis" d="M70 25 V235 H620"/>
+    <path class="plot-line" d="M70 218 L105 216 L125 210 L140 155 L150 216 L190 213 L208 80 L220 215 L280 214 L300 175 L312 216 L365 214 L390 52 L402 216 L465 215 L485 180 L497 215 L555 212 L575 140 L587 216 L620 215"/>
+    <g class="peak-label"><text x="130" y="140">A</text><text x="200" y="66">B</text><text x="382" y="39">C</text><text x="566" y="128">D</text></g>
+    <text x="9" y="17" class="axis">Intensidade</text><text x="480" y="265" class="axis">2θ (graus)</text>
+    <text x="70" y="253" class="axis">menor ângulo</text><text x="552" y="253" class="axis">maior ângulo</text>
+   </svg>
+   <p class="ref">Esquema didático: picos ilustrativos, não são dados medidos do artigo.</p>
+  </div>
+  <div>
+   <div class="card" style="margin-bottom:13px">
+    <h3><span class="highlight">Posição do pico</span> — 2θ</h3>
+    <p>Indica o ângulo em que ocorre a difração. Relaciona-se à distância interplanar (d).</p>
+   </div>
+   <div class="card" style="margin-bottom:13px">
+    <h3><span class="highlight">Intensidade</span> — altura do pico</h3>
+    <p>Expressa a intensidade do sinal difratado. Os autores comparam as intensidades relativas dos picos principais.</p>
+   </div>
+   <div class="card">
+    <h3><span class="highlight">Conjunto de picos</span></h3>
+    <p>O padrão completo é comparado a padrões de referência para identificar as fases presentes.</p>
+   </div>
+  </div>
+ </div>
+ <aside class="notes">Aqui está o essencial para entender os gráficos do artigo. No eixo horizontal está 2 teta, o ângulo de difração; no vertical, a intensidade. A posição do pico tem relação com o espaçamento entre planos. A identificação não é feita olhando um pico isolado: compara-se o conjunto de posições e intensidades relativas com padrões conhecidos.</aside>
+ <div class="foot"><span>Leitura de difratogramas</span><span class="no">04 / 10</span></div>
+</section>
+
+<section>
+ <div class="eyebrow">04 · Como os autores fizeram</div>
+ <h2>Parâmetros da análise de DRX no artigo</h2>
+ <div class="grid3">
+  <div class="card"><div class="big-number" style="font-size:1.1em">Cu–Kα</div><h3>Radiação utilizada</h3><p class="small">Fonte de raios X descrita no método.</p></div>
+  <div class="card"><div class="big-number" style="font-size:1.1em">20–90°</div><h3>Intervalo de 2θ</h3><p class="small">Faixa angular examinada.</p></div>
+  <div class="card"><div class="big-number" style="font-size:1.1em">0,05</div><h3>°/min</h3><p class="small">Velocidade angular informada.</p></div>
+  <div class="card"><div class="big-number" style="font-size:1.1em">1 s</div><h3>Tempo por ângulo</h3><p class="small">Tempo de permanência em cada ângulo.</p></div>
+  <div class="card"><div class="big-number" style="font-size:1.1em">DRX 7000</div><h3>Equipamento</h3><p class="small">Difratômetro Shimadzu convencional.</p></div>
+  <div class="card"><div class="big-number" style="font-size:1.1em">JCPDS</div><h3>Padrões de referência</h3><p class="small">Cartões 73-0471, 15-0806, 06-0639, 01-0640 e 27-1125.</p></div>
+ </div>
+ <div class="callout"><p><strong>Critério de identificação:</strong> comparação do ângulo de Bragg, da distância interplanar e da intensidade relativa dos principais picos com fichas padrão JCPDS.</p></div>
+ <aside class="notes">Leia os parâmetros que estão descritos na seção Materiais e Métodos: Shimadzu DRX 7000, radiação Cu-K alfa, intervalo de 2 teta de 20 a 90 graus, velocidade angular 0,05 grau por minuto e tempo de permanência de um segundo por ângulo. A análise qualitativa comparou ângulo de Bragg, distância interplanar e intensidade relativa com cinco fichas JCPDS.</aside>
+ <div class="foot"><span>Materiais e métodos · artigo</span><span class="no">05 / 10</span></div>
+</section>
+
+<section>
+ <div class="eyebrow">05 · Figura 1(a) do artigo</div>
+ <h2>Antes da sinterização: WC e Co</h2>
+ <div class="grid2" style="align-items:center">
+  <div class="graph-card">
+   <svg viewBox="0 0 600 300" role="img" aria-label="Esquema de difratograma antes da sinterização">
+    <path class="plot-grid" d="M62 65 H575 M62 120 H575 M62 175 H575 M62 230 H575"/>
+    <path class="plot-axis" d="M62 28 V250 H575"/>
+    <path class="plot-line" d="M62 230 L92 228 L112 226 L123 205 L133 229 L165 226 L182 62 L193 228 L227 228 L250 105 L260 228 L316 229 L335 208 L346 229 L388 228 L401 185 L412 228 L445 226 L457 210 L469 229 L502 228 L518 217 L530 229 L575 228"/>
+    <path d="M115 222 L123 205 L131 222" stroke="#f0a35c" stroke-width="2" fill="none"/>
+    <text x="171" y="48" class="peak-label">WC</text><text x="241" y="91" class="peak-label">WC</text><text x="102" y="195" class="peak-label" fill="#f0a35c">C*</text>
+    <text x="8" y="18" class="axis">Intensidade</text><text x="440" y="282" class="axis">2θ (graus)</text>
+   </svg>
+   <p class="ref">Esquema didático dos achados descritos para a Figura 1(a); não reproduz os valores experimentais.</p>
+  </div>
+  <div>
+   <div class="card" style="margin-bottom:13px">
+    <h3>Fase principal: <span class="highlight">WC</span></h3>
+    <p>Os picos de WC aparecem com elevada intensidade.</p>
+   </div>
+   <div class="card" style="margin-bottom:13px">
+    <h3>Cobalto: <span class="orange">Co</span></h3>
+    <p>Os picos são difíceis de identificar e têm baixa intensidade. Os autores relacionam isso ao teor de apenas 10% de Co e à possível absorção da radiação Cu–Kα pelo cobalto.</p>
+   </div>
+   <div class="card">
+    <h3>Pico em <span class="orange">2θ ≈ 25,76°</span></h3>
+    <p>Observado antes da sinterização em todas as amostras; foi atribuído provavelmente ao carbono na forma de grafite presente no pó de WC.</p>
+   </div>
+  </div>
+ </div>
+ <aside class="notes">Use a Figura 1(a), na página 13 do artigo. Antes da sinterização, os autores identificaram WC e Co. Os picos de WC são intensos e os do cobalto são fracos. Eles sugerem duas razões para isso: o cobalto está em menor proporção e a radiação Cu-K alfa pode ser absorvida por ele. Também aparece um pico pequeno perto de 25,76 graus, atribuído provavelmente ao carbono grafítico do pó de WC.</aside>
+ <div class="foot"><span>Resultados · amostra de referência</span><span class="no">06 / 10</span></div>
+</section>
+
+<section>
+ <div class="eyebrow">06 · Figura 1(b) do artigo</div>
+ <h2>Depois da sinterização: surgem novas fases</h2>
+ <div class="grid2" style="align-items:center">
+  <div class="graph-card">
+   <svg viewBox="0 0 600 300" role="img" aria-label="Esquema de difratograma depois da sinterização">
+    <path class="plot-grid" d="M62 65 H575 M62 120 H575 M62 175 H575 M62 230 H575"/>
+    <path class="plot-axis" d="M62 28 V250 H575"/>
+    <path class="plot-line-alt" d="M62 230 L90 226 L104 196 L114 228 L132 178 L142 228 L163 228 L180 58 L191 228 L225 227 L247 102 L258 228 L282 227 L296 185 L306 228 L327 227 L339 202 L350 228 L377 227 L393 179 L403 228 L422 227 L435 195 L446 228 L470 228 L483 211 L495 228 L520 227 L532 200 L543 228 L575 228"/>
+    <g class="peak-label"><text x="171" y="44">WC</text><text x="240" y="87">WC</text><text x="88" y="183">Co₃W₃C</text><text x="290" y="170">γ</text><text x="384" y="163">Co₃W₃C</text></g>
+    <text x="8" y="18" class="axis">Intensidade</text><text x="440" y="282" class="axis">2θ (graus)</text>
+   </svg>
+   <p class="ref">Esquema didático dos achados descritos para a Figura 1(b); não reproduz os valores experimentais.</p>
+  </div>
+  <div>
+   <div class="phase" style="margin-bottom:10px"><div class="chem">WC</div><div class="meaning">Permanece como fase predominante identificada</div></div>
+   <div class="phase warning" style="margin-bottom:10px"><div class="chem">Co₃W₃C</div><div class="meaning">Fase intermediária identificada após o processamento</div></div>
+   <div class="phase warning"><div class="chem">γ</div><div class="meaning">Picos em pequena quantidade; identificação não conclusiva</div></div>
+   <div class="callout"><p>Os autores consideram Co₃W₃C e γ indesejáveis por serem fases frágeis e potencialmente prejudiciais às propriedades mecânicas.</p></div>
+  </div>
+ </div>
+ <p style="margin-top:12px">A fase γ foi assim denominada porque não foi possível identificá-la com maior precisão; pode indicar um carbeto misto de W e Co do tipo ε, em região deficiente em carbono.</p>
+ <aside class="notes">Agora compare com a Figura 1(b), também na página 13. Depois da sinterização HPHT, além de WC, os autores identificaram Co3W3C e uma fase chamada gama. Os picos dessas fases são de baixa intensidade, mas foram detectados. A fase gama não pôde ser identificada com precisão; os autores dizem que ela pode indicar um carbeto tipo épsilon envolvendo W e Co. Essas fases são consideradas frágeis e indesejáveis.</aside>
+ <div class="foot"><span>Resultados · amostra de referência</span><span class="no">07 / 10</span></div>
+</section>
+
+<section>
+ <div class="eyebrow">07 · Figuras 2 a 13 do artigo</div>
+ <h2>E quando entram os óxidos de terras-raras?</h2>
+ <div class="grid3">
+  <div class="card"><div class="big-number" style="font-size:1.05em">Fig. 2–5</div><h3>La₂O₃</h3><p class="small">0,5% · 1,0% · 1,5% · 2,0%</p></div>
+  <div class="card"><div class="big-number" style="font-size:1.05em">Fig. 6–9</div><h3>CeO₂</h3><p class="small">0,5% · 1,0% · 1,5% · 2,0%</p></div>
+  <div class="card"><div class="big-number" style="font-size:1.05em">Fig. 10–13</div><h3>Y₂O₃</h3><p class="small">0,5% · 1,0% · 1,5% · 2,0%</p></div>
+ </div>
+ <div style="height:18px"></div>
+ <div class="grid2">
+  <div class="card">
+   <h3><span class="highlight">O que permaneceu</span></h3>
+   <p>As amostras dopadas apresentaram o mesmo conjunto de fases identificado na referência: WC, Co₃W₃C e γ.</p>
+  </div>
+  <div class="card">
+   <h3><span class="orange">O que se alterou</span></h3>
+   <p>Com a concentração de terras-raras, os difratogramas mostraram variações em 2θ, nas intensidades e desaparecimento de alguns picos.</p>
+  </div>
+ </div>
+ <div class="callout"><p>Como Co₃W₃C e γ também surgem na amostra sem dopagem, os autores consideram que sua formação provavelmente não está associada à presença das terras-raras.</p></div>
+ <aside class="notes">As Figuras 2 a 13 apresentam os difratogramas das amostras dopadas. As figuras 2 a 5 são do lantânio, 6 a 9 do cério e 10 a 13 do ítrio, sempre de 0,5 a 2%. O achado é que as mesmas fases aparecem em todas. Porém, os autores observam pequenas mudanças nos ângulos, intensidades e desaparecimento de picos. Portanto, o dopante não mudou o conjunto principal de fases, mas influenciou os padrões de difração.</aside>
+ <div class="foot"><span>Comparação entre amostras</span><span class="no">08 / 10</span></div>
+</section>
+
+<section>
+ <div class="eyebrow">08 · Interpretação crítica</div>
+ <h2>O que o DRX permite concluir — e o que não permite?</h2>
+ <div class="grid2">
+  <div class="card">
+   <h3><span class="highlight">Permite concluir</span></h3>
+   <ul>
+    <li>Quais fases cristalinas foram identificadas;</li>
+    <li>Que novas fases apareceram após a sinterização;</li>
+    <li>Que os padrões variaram com a adição de terras-raras;</li>
+    <li>Que as mesmas fases principais aparecem nas amostras de referência e dopadas.</li>
+   </ul>
+  </div>
+  <div class="card">
+   <h3><span class="orange">Não demonstra sozinho</span></h3>
+   <ul>
+    <li>Quanto a dureza aumentou ou diminuiu;</li>
+    <li>O valor da resistência mecânica ou da tenacidade;</li>
+    <li>Que uma mudança de intensidade representa diretamente uma porcentagem de fase;</li>
+    <li>A causa exata da perda de carbono.</li>
+   </ul>
+  </div>
+ </div>
+ <div class="callout"><p><strong>Leitura cuidadosa:</strong> o artigo realiza uma análise qualitativa de fases por DRX. As melhorias mecânicas atribuídas às terras-raras aparecem como contexto de estudos anteriores, não como resultado de ensaios mecânicos apresentados neste trabalho.</p></div>
+ <aside class="notes">É importante mostrar domínio do método. O DRX utilizado foi qualitativo: os autores identificam as fases e comparam os padrões. O artigo não apresenta valores de dureza, resistência ou tenacidade para essas amostras. Também não prova de forma definitiva qual fator causou a perda de carbono. Evite transformar variações nos picos em valores quantitativos de propriedades.</aside>
+ <div class="foot"><span>Limites da interpretação</span><span class="no">09 / 10</span></div>
+</section>
+
+<section>
+ <div class="eyebrow">09 · Síntese final</div>
+ <h2>O principal resultado da análise por DRX</h2>
+ <p class="big-quote">A sinterização HPHT modificou o conjunto de fases identificado: além de WC, foram observadas Co₃W₃C e γ. As terras-raras alteraram detalhes dos difratogramas, mas não impediram a formação dessas fases.</p>
+ <div class="grid2" style="margin-top:22px">
+  <div class="card">
+   <h3>Hipótese dos autores</h3>
+   <p>A formação das fases intermediárias está relacionada principalmente à possível perda de carbono durante a sinterização. Preparação da mistura, cápsula de calcita e curto tempo de processamento também são discutidos como possíveis fatores.</p>
+  </div>
+  <div class="card">
+   <h3>Por que esse artigo é relevante para o DRX?</h3>
+   <p>Ele mostra como os picos de difração são usados para identificar fases, comparar materiais e discutir transformações ocorridas durante o processamento.</p>
+  </div>
+ </div>
+ <p class="ref" style="margin-top:21px"><strong>Referência:</strong> MARQUES, C. M. F. G.; BOBROVNITCHII, G. S.; HOLANDA, J. N. F. Análise de fases por difração de raios X de WC-10%Co dopado com terras-raras obtido sob alta pressão. <em>Revista Matéria</em>, v. 18, n. 1, p. 0010–0018, 2013.</p>
+ <aside class="notes">Conclua retomando o DRX: os autores identificaram o surgimento de fases intermediárias depois da sinterização, e observaram que as terras-raras provocam mudanças nos difratogramas, sem mudar o conjunto de fases. A interpretação proposta é que a perda de carbono durante o processamento tem papel fundamental na formação das fases Co3W3C e gama.</aside>
+ <div class="foot"><span>Conclusão e referência</span><span class="no">10 / 10</span></div>
+</section>
+
+</div></div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.2.1/plugin/notes/notes.js"></script>
+<script>
+if (typeof Reveal !== "undefined") {
+ Reveal.initialize({
+  hash:true,controls:true,progress:true,center:false,
+  slideNumber:false,transition:"slide",backgroundTransition:"fade",
+  width:1280,height:720,margin:0.025,minScale:0.55,maxScale:1.15,
+  plugins:[RevealNotes]
+ });
+}
+</script>
 </body>
 </html>
